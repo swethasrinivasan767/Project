@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>Job Portal</title>
+    <link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet"/>
+    <link rel="stylesheet" href="style.css"/>
+</head>
+<body>
+
+<!-- ── NAVBAR ── -->
+<nav>
+    <div class="nav-logo">job<span>.</span>portal</div>
+    <div class="nav-stats">
+        <div class="nav-stat"><strong id="statTotal">—</strong>&nbsp;total</div>
+        <div class="nav-stat"><strong id="statFiltered">—</strong>&nbsp;shown</div>
+    </div>
+</nav>
+
+<!-- ── HERO ── -->
+<div class="hero">
+    <div class="hero-inner">
+        <h1>Find the right talent,<br>post the right role.</h1>
+        <p>Manage all your job listings in one place.</p>
+        <div class="hero-search">
+            <input id="searchInput" type="text" placeholder="Search by job role..." oninput="handleSearch(this.value)"/>
+            <button class="btn-add" onclick="openModal()">+ Post a Job</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── FILTER BAR ── -->
+<div class="filter-bar">
+    <div class="filter-left">Showing <strong id="filterLabel">all jobs</strong></div>
+    <button class="btn-refresh" onclick="loadJobs()" id="refreshBtn">
+        <span class="icon">↻</span> Refresh
+    </button>
+</div>
+
+<!-- ── JOB CARDS GRID ── -->
+<div class="grid-wrap">
+    <div class="grid" id="jobsGrid">
+        <div class="state-box">
+            <div class="state-icon">⏳</div>
+            <h3>Loading jobs...</h3>
+            <p>Connecting to your Spring Boot API</p>
+        </div>
+    </div>
+</div>
+
+<!-- ── ADD / EDIT MODAL ── -->
+<div id="modal" class="overlay" style="display:none" onclick="handleOverlay(event)">
+    <div class="modal">
+        <div class="modal-header">
+            <h2 id="modalTitle">Post a new job</h2>
+            <button class="modal-close" onclick="closeModal()">×</button>
+        </div>
+        <div class="modal-body">
+            <div class="field">
+                <label>Job role</label>
+                <input id="fRole" type="text" placeholder="e.g. Senior Backend Developer"/>
+            </div>
+            <div class="field">
+                <label>Description</label>
+                <textarea id="fDesc" placeholder="Describe responsibilities, requirements, and what makes this role exciting..."></textarea>
+            </div>
+            <div class="field">
+                <label>Skills / Technologies</label>
+                <input id="fTexas" type="text" placeholder="e.g. Java, Spring Boot, MySQL, Docker"/>
+            </div>
+        </div>
+        <div class="modal-footer">
+            <button class="btn-cancel" onclick="closeModal()">Cancel</button>
+            <button class="btn-save" onclick="saveJob()">Save Job</button>
+        </div>
+    </div>
+</div>
+
+<!-- ── TOAST CONTAINER ── -->
+<div id="toast-wrap"></div>
+
+<script src="script.js"></script>
+</body>
+</html>
